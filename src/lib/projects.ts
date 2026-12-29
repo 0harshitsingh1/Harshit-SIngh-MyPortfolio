@@ -23,6 +23,25 @@ export const projectsData: Project[] = [
     status: "Completed",
   },
   {
+    id: "bank-fraud-detection",
+    title: "Bank Fraud Detection System",
+    shortDescription: "An event-driven banking platform that detects suspicious transactions using Spring Boot, Apache Kafka, and rule-based fraud detection.",
+    fullDescription: "Bank Fraud Detection System is a microservices-based banking application built with Spring Boot. It consists of six services for API gateway routing, accounts, transactions, payments, fraud detection, and notifications. Apache Kafka enables asynchronous communication between services. The fraud detection service evaluates transactions using rules such as transaction velocity and amount thresholds. Spring Cloud Gateway handles client requests, while Docker Compose manages containerized deployment.",
+    techStack: [
+      "Java",
+      "Spring Boot",
+      "Spring Cloud Gateway",
+      "Apache Kafka",
+      "Docker",
+      "Docker Compose",
+      "ZooKeeper"
+    ],
+    imageUrl: "/BankFraudDetection.jpg",
+    githubUrl: "https://github.com/0harshitsingh1/Bank-Fraud-Detection-System-",
+    liveUrl: "",
+    status: "Completed",
+  },
+  {
     id: "slotly",
     title: "Slotly",
     shortDescription: "A full-stack appointment booking platform with real-time availability and conflict-free scheduling.",
@@ -53,17 +72,6 @@ export const projectsData: Project[] = [
     imageUrl: "/Smart StudyMate AI.png",
     githubUrl: "https://github.com/0harshitsingh1/Smart-StudyMate-AI.git",
     liveUrl: "",
-    status: "Completed",
-  },
-  {
-    id: "classync",
-    title: "ClasSync",
-    shortDescription: "A responsive classroom management platform for tracking attendance, accessing academic resources, managing tasks, and staying connected.",
-    fullDescription: "ClasSync is a web-based classroom management platform designed to streamline academic activities and improve communication between students and instructors. It provides features for attendance tracking, academic resource sharing, notes, announcements, task and deadline management, user profiles, and authentication. The platform focuses on a clean, responsive, and user-friendly interface for keeping classroom information organized in one place.",
-    techStack: ["HTML5", "CSS3", "JavaScript", "Vercel"],
-    imageUrl: "/ClasSync.png",
-    githubUrl: "https://github.com/0harshitsingh1/ClassSync.git",
-    liveUrl: "https://the-classync.vercel.app/index.html",
     status: "Completed",
   },
   {

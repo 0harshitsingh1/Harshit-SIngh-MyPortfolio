@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { jumpToSection } from "@/lib/scroll";
 import AboutSection from "@/components/AboutSection";
 import WorkSection from "@/components/WorkSection";
 import SkillsSection from "@/components/SkillsSection";
@@ -43,6 +44,12 @@ export default function Home() {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (jumpToSection("contact")) {
+      e.preventDefault();
+    }
+  };
 
   // Mouse move effect for background blobs
   useEffect(() => {
@@ -203,11 +210,12 @@ export default function Home() {
             </motion.h2>
 
             <motion.div variants={itemVariants}>
-              <a href="#contact" className="inline-block">
+              <a href="#contact" onClick={handleScrollToContact} className="inline-block">
                 <motion.div
                   whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(227, 93, 91, 0.6)" }}
                   whileTap={{ scale: 0.95 }}
-                  className="btn-primary text-lg px-8 py-4 inline-block"
+                  transition={{ duration: 0.15, ease: "easeOut" }}
+                  className="btn-primary text-lg px-8 py-4 inline-block transition-colors duration-150"
                 >
                   Contact Me
                 </motion.div>

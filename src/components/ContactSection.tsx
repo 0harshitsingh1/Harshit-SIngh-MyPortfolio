@@ -55,10 +55,10 @@ export default function ContactSection({ id }: { id?: string }) {
 
       {/* Main Panel */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
-        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
         className="relative z-10 w-full max-w-[1200px] bg-[#0a0a0f]/80 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)]"
       >
         <div className="flex flex-col lg:flex-row">
@@ -66,34 +66,16 @@ export default function ContactSection({ id }: { id?: string }) {
           {/* LEFT SIDE - Info */}
           <div className="w-full lg:w-5/12 p-10 lg:p-16 bg-[#12121c]/80 flex flex-col justify-center relative overflow-hidden border-b lg:border-b-0 lg:border-r border-white/5">
             <div className="relative z-10">
-              <motion.h2
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="text-4xl sm:text-5xl font-bold mb-4 text-white tracking-tight"
-              >
+              <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-white tracking-tight">
                 Get in Touch
-              </motion.h2>
-              <motion.p
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-                className="text-[#e35d5b] font-medium text-lg mb-12"
-              >
+              </h2>
+              <p className="text-[#e35d5b] font-medium text-lg mb-12">
                 Contact me and ask your queries!!
-              </motion.p>
+              </p>
 
               <div className="space-y-8">
                 {/* Info Row 1 */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                  className="flex items-center gap-6"
-                >
+                <div className="flex items-center gap-6">
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                     <User className="w-5 h-5 text-[#e35d5b]" />
                   </div>
@@ -101,16 +83,10 @@ export default function ContactSection({ id }: { id?: string }) {
                     <p className="text-sm text-gray-400 mb-1">Name</p>
                     <p className="text-lg text-white font-medium">Harshit Singh</p>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Info Row 2 */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
-                  className="flex items-center gap-6"
-                >
+                <div className="flex items-center gap-6">
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5 text-[#e35d5b]" />
                   </div>
@@ -118,16 +94,10 @@ export default function ContactSection({ id }: { id?: string }) {
                     <p className="text-sm text-gray-400 mb-1">Address</p>
                     <p className="text-lg text-white font-medium">Bangalore, India</p>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Info Row 3 */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
-                  className="flex items-center gap-6"
-                >
+                <div className="flex items-center gap-6">
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5 text-[#e35d5b]" />
                   </div>
@@ -135,7 +105,7 @@ export default function ContactSection({ id }: { id?: string }) {
                     <p className="text-sm text-gray-400 mb-1">Email</p>
                     <p className="text-lg text-white font-medium break-all">harshitsingh.vtu@gmail.com</p>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
 
@@ -145,24 +115,13 @@ export default function ContactSection({ id }: { id?: string }) {
 
           {/* RIGHT SIDE - Form */}
           <div className="w-full lg:w-7/12 p-10 lg:p-16">
-            <motion.h3
-              initial={{ opacity: 0, y: -10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="text-2xl font-bold text-white mb-8"
-            >
+            <h3 className="text-2xl font-bold text-white mb-8">
               Message me
-            </motion.h3>
+            </h3>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                >
+                <div>
                   <input
                     type="text"
                     name="name"
@@ -172,14 +131,9 @@ export default function ContactSection({ id }: { id?: string }) {
                     onChange={handleChange}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-gray-500 focus:outline-none focus:border-[#e35d5b]/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(227,93,91,0.2)] transition-all duration-300"
                   />
-                </motion.div>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
-                >
+                <div>
                   <input
                     type="email"
                     name="email"
@@ -189,15 +143,10 @@ export default function ContactSection({ id }: { id?: string }) {
                     onChange={handleChange}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-gray-500 focus:outline-none focus:border-[#e35d5b]/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(227,93,91,0.2)] transition-all duration-300"
                   />
-                </motion.div>
+                </div>
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-              >
+              <div>
                 <input
                   type="text"
                   name="subject"
@@ -206,14 +155,9 @@ export default function ContactSection({ id }: { id?: string }) {
                   onChange={handleChange}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-gray-500 focus:outline-none focus:border-[#e35d5b]/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(227,93,91,0.2)] transition-all duration-300"
                 />
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.7, duration: 0.5 }}
-              >
+              <div>
                 <textarea
                   name="message"
                   required
@@ -223,15 +167,9 @@ export default function ContactSection({ id }: { id?: string }) {
                   onChange={handleChange}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-gray-500 focus:outline-none focus:border-[#e35d5b]/50 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(227,93,91,0.2)] transition-all duration-300 resize-none custom-scrollbar"
                 />
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.8, duration: 0.5 }}
-                className="flex items-center justify-between"
-              >
+              <div className="flex items-center justify-between">
                 <button
                   type="submit"
                   disabled={status === "loading"}
@@ -257,7 +195,7 @@ export default function ContactSection({ id }: { id?: string }) {
                 {status === "error" && (
                   <span className="text-red-400 font-medium">{errorMessage}</span>
                 )}
-              </motion.div>
+              </div>
             </form>
           </div>
         </div>

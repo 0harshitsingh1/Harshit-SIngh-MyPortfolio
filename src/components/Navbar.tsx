@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { jumpToSection } from "@/lib/scroll";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -65,7 +66,12 @@ export default function Navbar() {
                   return (
                     <Link
                       key={link.name}
-                      href={link.href}
+                      href={link.href === "#contact" ? "/#contact" : link.href}
+                      onClick={(e) => {
+                        if (link.href === "#contact" && jumpToSection("contact")) {
+                          e.preventDefault();
+                        }
+                      }}
                       className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-full ${
                         isActive
                           ? "text-white"
@@ -116,8 +122,13 @@ export default function Navbar() {
                 return (
                   <Link
                     key={link.name}
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
+                    href={link.href === "#contact" ? "/#contact" : link.href}
+                    onClick={(e) => {
+                      setIsOpen(false);
+                      if (link.href === "#contact" && jumpToSection("contact")) {
+                        e.preventDefault();
+                      }
+                    }}
                     className={`block px-4 py-3 text-lg font-medium transition-all ${
                       isActive
                         ? "text-[#e35d5b] bg-[#e35d5b]/10 rounded-xl"

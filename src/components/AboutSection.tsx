@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import ParticleBackground from "./ParticleBackground";
+import { jumpToSection } from "@/lib/scroll";
 
 export default function AboutSection({ id }: { id?: string }) {
   const x = useMotionValue(0);
@@ -60,7 +61,7 @@ export default function AboutSection({ id }: { id?: string }) {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
-              <Link href="https://drive.google.com/file/d/1ZifqK2QhwuiWrzFSHf91eywjB7YgU_LL/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="inline-block">
+              <Link href="https://drive.google.com/file/d/1JOMlv4db9WsHeYaaLsk-00tYxPPS8Guo/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="inline-block">
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -69,11 +70,20 @@ export default function AboutSection({ id }: { id?: string }) {
                   Resume
                 </motion.div>
               </Link>
-              <a href="#contact" className="inline-block">
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  if (jumpToSection("contact")) {
+                    e.preventDefault();
+                  }
+                }}
+                className="inline-block"
+              >
                 <motion.div
                   whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(227, 93, 91, 0.4)" }}
                   whileTap={{ scale: 0.95 }}
-                  className="btn-primary text-lg px-8 py-3 inline-block"
+                  transition={{ duration: 0.15, ease: "easeOut" }}
+                  className="btn-primary text-lg px-8 py-3 inline-block transition-colors duration-150"
                 >
                   Get in touch
                 </motion.div>
