@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="w-full py-4 mt-auto border-t border-white/10 bg-[#0a0a0f]">
+    <footer className="w-full pt-4 pb-24 sm:pb-20 lg:pb-4 mt-auto border-t border-white/10 bg-[#0a0a0f]">
       <div className="mx-auto max-w-6xl px-4 text-center">
         <p className="text-gray-400 font-medium tracking-wide text-sm flex items-center justify-center flex-wrap">
           <span>Designed & built by <span className="text-[#e35d5b] font-bold">Harshit Singh</span></span>

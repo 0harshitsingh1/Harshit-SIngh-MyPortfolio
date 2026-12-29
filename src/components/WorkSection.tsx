@@ -25,22 +25,22 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
 const workProfiles = [
   {
     name: "LinkedIn",
-    icon: <LinkedinIcon className="w-16 h-16 mb-4 text-[#e35d5b] transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-2" />,
+    icon: <LinkedinIcon className="w-16 h-16 mb-4 text-[#e35d5b] group-hover:text-[#0C0C0F] group-focus-visible:text-[#0C0C0F] motion-safe:transition-[transform,color] motion-safe:duration-[350ms] motion-safe:ease-out motion-safe:group-hover:scale-110 motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:scale-110 motion-safe:group-focus-visible:-translate-y-2" />,
     url: "https://www.linkedin.com/in/harshit-singh03/",
   },
   {
     name: "GitHub",
-    icon: <GitBranch className="w-16 h-16 mb-4 text-[#e35d5b] transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-2" />,
+    icon: <GitBranch className="w-16 h-16 mb-4 text-[#e35d5b] group-hover:text-[#0C0C0F] group-focus-visible:text-[#0C0C0F] motion-safe:transition-[transform,color] motion-safe:duration-[350ms] motion-safe:ease-out motion-safe:group-hover:scale-110 motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:scale-110 motion-safe:group-focus-visible:-translate-y-2" />,
     url: "https://github.com/0harshitsingh1",
   },
   {
     name: "LeetCode",
-    icon: <Code2 className="w-16 h-16 mb-4 text-[#e35d5b] transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-2" />,
+    icon: <Code2 className="w-16 h-16 mb-4 text-[#e35d5b] group-hover:text-[#0C0C0F] group-focus-visible:text-[#0C0C0F] motion-safe:transition-[transform,color] motion-safe:duration-[350ms] motion-safe:ease-out motion-safe:group-hover:scale-110 motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:scale-110 motion-safe:group-focus-visible:-translate-y-2" />,
     url: "https://leetcode.com/u/0harshitsingh1/",
   },
   {
     name: "Naukri",
-    icon: <Briefcase className="w-16 h-16 mb-4 text-[#e35d5b] transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-2" />,
+    icon: <Briefcase className="w-16 h-16 mb-4 text-[#e35d5b] group-hover:text-[#0C0C0F] group-focus-visible:text-[#0C0C0F] motion-safe:transition-[transform,color] motion-safe:duration-[350ms] motion-safe:ease-out motion-safe:group-hover:scale-110 motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:scale-110 motion-safe:group-focus-visible:-translate-y-2" />,
     url: "https://www.naukri.com/mnjuser/profile?id=&altresid",
   },
 ];
@@ -111,15 +111,15 @@ export default function WorkSection({ id }: { id?: string }) {
         >
           {workProfiles.map((profile) => (
             <motion.div key={profile.name} variants={itemVariants}>
-              <Link href={profile.url} target="_blank" rel="noopener noreferrer" className="block outline-none group h-full">
-                <div className="glass-card flex flex-col items-center justify-center py-12 px-6 h-full transition-all duration-300 hover:-translate-y-2 hover:border-[#e35d5b]/50 hover:shadow-[0_0_30px_rgba(227,93,91,0.2)] hover:bg-white/10 relative overflow-hidden">
+              <Link href={profile.url} target="_blank" rel="noopener noreferrer" className="block outline-none group h-full rounded-2xl">
+                <div className="glass-card flex flex-col items-center justify-center py-12 px-6 h-full motion-safe:transition-all motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:-translate-y-[6px] motion-safe:group-focus-visible:-translate-y-[6px] group-hover:border-[#FF2E43] group-focus-visible:border-[#FF2E43] group-hover:shadow-[0_0_30px_rgba(255,46,67,0.3)] group-focus-visible:shadow-[0_0_30px_rgba(255,46,67,0.3)] group-hover:bg-white/10 group-focus-visible:bg-white/10 relative overflow-hidden">
                   
-                  {/* Subtle hover background gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#e35d5b]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  {/* Bottom-to-top #FF2E43 fill overlay */}
+                  <div className="absolute inset-0 bg-[#FF2E43] origin-bottom scale-y-0 group-hover:scale-y-100 group-focus-visible:scale-y-100 motion-safe:transition-transform motion-safe:duration-[350ms] motion-safe:ease-out pointer-events-none" />
                   
                   <div className="relative z-10 flex flex-col items-center text-center">
                     {profile.icon}
-                    <h2 className="text-2xl font-bold text-white mb-2">{profile.name}</h2>
+                    <h2 className="text-2xl font-bold text-white mb-2 group-hover:text-[#0C0C0F] group-focus-visible:text-[#0C0C0F] motion-safe:transition-colors motion-safe:duration-[350ms] motion-safe:ease-out">{profile.name}</h2>
 
                   </div>
                 </div>

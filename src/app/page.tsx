@@ -1,9 +1,10 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowDown, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import AboutSection from "@/components/AboutSection";
 import WorkSection from "@/components/WorkSection";
 import SkillsSection from "@/components/SkillsSection";
@@ -14,7 +15,28 @@ import ContactSection from "@/components/ContactSection";
 
 const roles = ["Tech Enthusiast", "Developer", "Designer", "Coder", "Problem solver"];
 
+function subscribeReducedMotion(callback: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return true;
+}
+
 export default function Home() {
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   
   // Typewriter states
@@ -205,15 +227,54 @@ export default function Home() {
             
             {/* Video container */}
             <div className="relative w-full aspect-video rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(227,93,91,0.15)] border border-white/10 bg-[#0a0a0f] hover:scale-[1.02] transition-transform duration-500">
-              <video
-                src="/intro-video.mp4"
-                autoPlay
-                controls
-                playsInline
-                className="w-full h-full object-cover"
-              >
-                Your browser does not support the video tag.
-              </video>
+              {!prefersReducedMotion ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    src="/intro-video.mp4"
+                    poster="/intro-video-poster.jpg"
+                    autoPlay
+                    muted={isMuted}
+                    loop
+                    playsInline
+                    className="w-full h-full object-cover"
+                  >
+                    Your browser does not support the video tag.
+                  </video>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextMuted = !isMuted;
+                      setIsMuted(nextMuted);
+                      const video = videoRef.current;
+                      if (video) {
+                        video.muted = nextMuted;
+                        if (!nextMuted && video.paused) {
+                          void video.play().catch(() => {});
+                        }
+                      }
+                    }}
+                    aria-label={isMuted ? "Unmute video" : "Mute video"}
+                    aria-pressed={!isMuted}
+                    className="absolute bottom-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-md hover:bg-black/80 hover:border-[#FF2E43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E43] transition-colors cursor-pointer"
+                  >
+                    {isMuted ? (
+                      <VolumeX className="h-5 w-5" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="h-5 w-5" aria-hidden="true" />
+                    )}
+                  </button>
+                </>
+              ) : (
+                <Image
+                  src="/intro-video-poster.jpg"
+                  alt="Harshit Singh"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover"
+                />
+              )}
             </div>
           </motion.div>
           
