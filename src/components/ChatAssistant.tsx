@@ -120,6 +120,18 @@ export default function ChatAssistant() {
     }
   }, [messages, isLoading, isOpen, prefersReducedMotion]);
 
+  // Auto-grow composer textarea as text wraps or spans multiple lines
+  useEffect(() => {
+    const textarea = inputRef.current;
+    if (!textarea) return;
+
+    const maxHeight = 120;
+    textarea.style.height = "auto";
+    const nextHeight = Math.min(textarea.scrollHeight, maxHeight);
+    textarea.style.height = `${nextHeight}px`;
+    textarea.style.overflowY = textarea.scrollHeight > maxHeight ? "auto" : "hidden";
+  }, [input, isOpen]);
+
   const sendMessage = useCallback(
     async (rawText: string) => {
       const trimmed = rawText.trim();
@@ -367,7 +379,7 @@ export default function ChatAssistant() {
               onSubmit={handleSubmit}
               className="border-t border-white/10 bg-[#17171C] px-3.5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
             >
-              <div className="flex items-end gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 focus-within:border-[#FF2E43]">
+              <div className="flex items-end gap-2 rounded-2xl border border-white/12 bg-[#1F1F26] py-1.5 pl-3.5 pr-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] focus-within:border-[#FF2E43]/75 focus-within:ring-2 focus-within:ring-[#FF2E43]/20 motion-safe:transition-[border-color,box-shadow]">
                 <textarea
                   ref={inputRef}
                   value={input}
@@ -375,22 +387,23 @@ export default function ChatAssistant() {
                   onKeyDown={handleKeyDown}
                   maxLength={MAX_MESSAGE_LENGTH}
                   rows={1}
+                  wrap="soft"
                   placeholder="Ask about Harshit..."
                   aria-label="Ask a question about Harshit"
                   disabled={isLoading}
-                  className="max-h-24 min-h-[24px] flex-1 resize-none bg-transparent text-sm leading-6 text-white placeholder:text-gray-500 focus:outline-none disabled:opacity-60"
+                  className="max-h-[120px] min-h-[36px] flex-1 resize-none overflow-hidden bg-transparent py-2 text-sm leading-5 text-white placeholder:text-gray-500 [overflow-wrap:anywhere] focus:outline-none disabled:opacity-60"
                 />
                 <button
                   type="submit"
                   disabled={isLoading || !input.trim()}
                   aria-label="Send message"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF2E43] text-white hover:bg-[#e62639] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40 motion-safe:transition-colors cursor-pointer"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FF2E43] text-white hover:bg-[#e62639] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40 motion-safe:transition-colors cursor-pointer"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-              <div className="mt-1.5 flex items-center justify-between text-[11px] text-gray-500">
-                <span>Enter to send · Esc to close</span>
+              <div className="mt-1.5 flex items-center justify-between px-1 text-[11px] text-gray-500">
+                <span>Enter to send · Shift+Enter for new line</span>
                 <span className={remaining <= 50 ? "text-[#ff707e]" : "text-gray-500"}>
                   {input.length}/{MAX_MESSAGE_LENGTH}
                 </span>
